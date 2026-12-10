@@ -32,7 +32,7 @@ const MoeRoofRepairs = () => {
           content="Professional roof repairs in Moe. Fast, reliable, and affordable roofing services for homes and businesses. Call now for a free quote." 
         />
         <meta name="keywords" content="roof repairs Moe, roofing Moe, Moe roofer, roof restoration Moe, Latrobe Valley roofing" />
-        <link rel="canonical" href="https://jmroofing.lovable.app/moe-roof-repairs" />
+        <link rel="canonical" href="https://jmillsroofing.com.au/moe-roof-repairs" />
       </Helmet>
       
       <div className="min-h-screen">
