@@ -25,6 +25,7 @@ let seoMeta = {};
 try {
   const seo = JSON.parse(fs.readFileSync(path.join(root, "src", "data", "seo-pages.json"), "utf8"));
   for (const p of seo.pages) seoMeta[p.path] = p;
+  for (const [k, v] of Object.entries(seo.extraMeta || {})) seoMeta[k] = v;
 } catch (e) {}
 function applySeo(html, route) {
   const m = seoMeta[route];

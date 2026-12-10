@@ -187,5 +187,11 @@
       "serviceType": "Metal Roofing",
       "areaServed": "Morwell, VIC"
     }
-  ]
+  ],
+  "extraMeta": {
+    "/moe-roof-repairs": {
+      "title": "Roof Repairs Moe | Local Roofing Experts",
+      "description": "Professional roof repairs in Moe. Fast, reliable, and affordable roofing services for homes and businesses. Call now for a free quote."
+    }
+  }
 }
