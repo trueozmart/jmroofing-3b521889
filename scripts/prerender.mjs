@@ -20,6 +20,29 @@ const memStore = () => { const m = new Map(); return { getItem: (k) => (m.has(k)
 if (typeof globalThis.localStorage === "undefined") globalThis.localStorage = memStore();
 if (typeof globalThis.sessionStorage === "undefined") globalThis.sessionStorage = memStore();
 
+// SEO pages: give each landing page its own title and description in the static HTML.
+let seoMeta = {};
+try {
+  const seo = JSON.parse(fs.readFileSync(path.join(root, "src", "data", "seo-pages.json"), "utf8"));
+  for (const p of seo.pages) seoMeta[p.path] = p;
+} catch (e) {}
+function applySeo(html, route) {
+  const m = seoMeta[route];
+  if (!m) return html;
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(m.title)}</title>`);
+  const set = (attr, key, val) => {
+    const re = new RegExp(`(<meta\\s+${attr}="${key}"\\s+content=")[^"]*(")`);
+    html = html.replace(re, `$1${esc(val)}$2`);
+  };
+  set("name", "description", m.description);
+  set("property", "og:title", m.title);
+  set("property", "og:description", m.description);
+  set("name", "twitter:title", m.title);
+  set("name", "twitter:description", m.description);
+  return html;
+}
+
 function applyHead(html, r) {
   if (!r || typeof r === "string") return html;
   const attrs = (tag) => tag.replace(/ data-rh="true"/g, "");
@@ -62,7 +85,7 @@ try {
       if (!html.includes('<div id="root"></div>')) continue;
       const out = render(route);
       const app = typeof out === "string" ? out : out.html;
-      html = applyHead(html, out);
+      html = applySeo(applyHead(html, out), route);
       fs.mkdirSync(path.dirname(file), { recursive: true });
       fs.writeFileSync(file, html.replace('<div id="root"></div>', `<div id="root">${app}</div>`));
       done++;

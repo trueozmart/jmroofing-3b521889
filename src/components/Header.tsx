@@ -7,7 +7,7 @@ const Header = () => {
     <header className="fixed top-0 left-0 right-0 z-50 bg-primary/95 backdrop-blur-sm border-b border-primary-foreground/10" role="banner">
       <nav className="container-custom flex items-center justify-between h-14 md:h-20 px-4 md:px-8" aria-label="Main navigation">
         {/* Logo */}
-        <a href="#" className="flex items-center" aria-label="James Mills Roof Restoration - Home">
+        <a href="/" className="flex items-center" aria-label="James Mills Roof Restoration - Home">
           <img 
             src={logo} 
             alt="James Mills Roof Restoration - Latrobe Valley roofing" 
